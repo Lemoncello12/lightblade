@@ -16,17 +16,18 @@ public class CameraMove : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //Camera records 19 tiles long and 10 tiles tall
         if (!moving)
         {
             destination = transform.position;
-            if (playerPos.position.x > transform.position.x + 9) //Player is far east of camera
+            if (playerPos.position.x > transform.position.x + 9.5) //Player is far east of camera
             {
-                destination = new Vector3(destination.x + 18, destination.y, -10);
+                destination = new Vector3(destination.x + 19, destination.y, -10);
                 moving = true;
             }
-            else if (playerPos.position.x < transform.position.x - 9) //Player is far west of camera
+            else if (playerPos.position.x < transform.position.x - 9.5) //Player is far west of camera
             {
-                destination = new Vector3(destination.x - 18, destination.y, -10);
+                destination = new Vector3(destination.x - 19, destination.y, -10);
                 moving = true;
             }
 
