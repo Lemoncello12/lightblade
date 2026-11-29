@@ -3,9 +3,9 @@ using UnityEngine.Rendering;
 
 public class CameraMove : MonoBehaviour
 {
-    [SerializeField] private Vector2 playerPos;
-    public float speed;
-    private Vector2 destination;
+    public Transform playerPos;
+    public float increment;
+    private Vector3 destination;
     private bool moving = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -19,35 +19,35 @@ public class CameraMove : MonoBehaviour
         if (!moving)
         {
             destination = transform.position;
-            if (playerPos.x > transform.position.x + 9) //Player is far east of camera
+            if (playerPos.position.x > transform.position.x + 9) //Player is far east of camera
             {
-                destination = new Vector2(destination.x + 9, destination.y);
+                destination = new Vector3(destination.x + 18, destination.y, -10);
                 moving = true;
             }
-            else if (playerPos.x < transform.position.x - 9) //Player is far west of camera
+            else if (playerPos.position.x < transform.position.x - 9) //Player is far west of camera
             {
-                destination = new Vector2(destination.x - 9, destination.y);
+                destination = new Vector3(destination.x - 18, destination.y, -10);
                 moving = true;
             }
 
-            if (playerPos.y > transform.position.y + 5) //Player is far north of camera
+            if (playerPos.position.y > transform.position.y + 5) //Player is far north of camera
             {
-                destination = new Vector2(destination.x, destination.y + 5);
+                destination = new Vector3(destination.x, destination.y + 10, -10);
                 moving = true;
             }
-            else if (playerPos.y < transform.position.y - 5) //Player is far south of camera
+            else if (playerPos.position.y < transform.position.y - 5) //Player is far south of camera
             {
-                destination = new Vector2(destination.x, destination.y - 5);
+                destination = new Vector3(destination.x, destination.y - 10, -10);
                 moving = true;
             }
         }
-
+        
         if (moving)
         {
-            transform.position = Vector2.Lerp(transform.position, destination, Time.deltaTime * speed);
+            transform.position = Vector3.MoveTowards(transform.position, destination, increment);
         }
 
-        if (transform.position.Equals(destination))
+        if (transform.position == destination)
         {
             moving = false;
         }
