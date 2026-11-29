@@ -2463,7 +2463,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6d72ba8e45f9264dbd5904b39ca326b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
-  speed: 0
+  speed: 5
   facing: 1
 --- !u!50 &2134838622
 Rigidbody2D:
