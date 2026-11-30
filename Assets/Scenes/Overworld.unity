@@ -5079,7 +5079,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b083d249fd0f2a147bddfc2b09d38045, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraMove
-  player: {fileID: 2134838618}
+  playerPos: {fileID: 2134838620}
   increment: 0.02
 --- !u!1 &1864829169
 GameObject:

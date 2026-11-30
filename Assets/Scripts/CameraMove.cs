@@ -3,17 +3,14 @@ using UnityEngine.Rendering;
 
 public class CameraMove : MonoBehaviour
 {
-    [SerializeField] private GameObject player;
-    private PlayerMove playerScript;
-    private Transform playerPos;
+    [SerializeField] private Transform playerPos;
     public float increment;
     private Vector3 destination;
     private bool moving = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        playerScript = player.GetComponent<PlayerMove>();
-        playerPos = player.GetComponent<Transform>();
+
     }
 
     // Update is called once per frame

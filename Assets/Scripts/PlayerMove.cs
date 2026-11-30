@@ -20,24 +20,6 @@ public class PlayerMove : MonoBehaviour
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
 
-        if (canMove)
-        {
-            rb.linearVelocity = new Vector2(speed * horizontal, speed * vertical);
-        }
-        else
-        {
-            rb.linearVelocity = new Vector2(0, 0);
-        }
-
-    }
-
-    public void StopMoving()
-    {
-        canMove = false;
-    }
-
-    public void StartMoving()
-    {
-        canMove = true;
+        rb.linearVelocity = new Vector2(speed * horizontal, speed * vertical);
     }
 }
