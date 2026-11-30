@@ -25,7 +25,6 @@ public class BasicDialogue : MonoBehaviour
             if ((num + 1) != dialogue.Length)
             {
                 num++;
-                Debug.Log(num);
                 textProper.text = dialogue[num];
             }
             else
@@ -39,11 +38,12 @@ public class BasicDialogue : MonoBehaviour
             num++;
             textObject.SetActive(true);
             textProper.text = dialogue[num];
-
-            Time.timeScale = 0;
         }
 
-        
+        if (num != -1)
+        {
+            Time.timeScale = 0; 
+        }
 
         if (num == -2)
         {
