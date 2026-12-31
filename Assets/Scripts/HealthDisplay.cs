@@ -6,19 +6,8 @@ public class HealthDisplay : MonoBehaviour
     public GameObject[] hearts;
     public Sprite fullHeart;
     public Sprite emptyHeart;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-    public void UpdateHealth(int current, int max)
+    public void UpdateHealthDisplay(int current, int max)
     {
         for (int i = 0; i < max; i++)
         {
